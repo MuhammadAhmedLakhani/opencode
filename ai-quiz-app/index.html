@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#3a5a7a">
+  <title>AI &amp; LLM Fundamentals | MA Academy</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="brand-icon" viewBox="0 0 32 32" fill="none">
+            <path d="M5.5 11.2c3.2-1.6 6.6-1.6 10.1 0 3.5-1.6 6.9-1.6 10.1 0v10.6c-3.2-1.6-6.6-1.6-10.1 0-3.5-1.6-6.9-1.6-10.1 0V11.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M15.6 11.2v10.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="m23.6 4.6.85 2.25 2.25.85-2.25.85-.85 2.25-.85-2.25-2.25-.85 2.25-.85.85-2.25Z" fill="#dcc48d"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>MA Academy</strong>
+          <span>Student Organization</span>
+        </span>
+      </div>
+      <span class="pill">Internal Training</span>
+    </header>
+
+    <main class="stage">
+      <!-- Start screen -->
+      <section class="card" id="start-screen" aria-labelledby="start-title">
+        <p class="eyebrow">Learning &amp; Development · AI Literacy</p>
+        <h1 id="start-title">AI &amp; LLM Fundamentals</h1>
+        <p class="lede">A short timed knowledge check on artificial intelligence and large language models, prepared for members of the MA Academy student community.</p>
+
+        <div class="facts" aria-label="Quiz details">
+          <div class="fact">
+            <span>Questions</span>
+            <strong id="question-total">15</strong>
+          </div>
+          <div class="fact">
+            <span>Format</span>
+            <strong>Multiple choice</strong>
+          </div>
+          <div class="fact">
+            <span>Time limit</span>
+            <strong id="time-limit">40s / question</strong>
+          </div>
+        </div>
+
+        <p class="note start-note">Each question has a 40-second limit. If time runs out, the quiz moves on and that question is marked incorrect. You can move back to review or change an answer before finishing. Your score and a full answer review are shown at the end.</p>
+        <button class="btn btn-primary btn-start" id="start-btn" type="button">Start Quiz</button>
+        <noscript>
+          <p class="note noscript-note">This quiz requires JavaScript to run. Please enable JavaScript and reload the page.</p>
+        </noscript>
+      </section>
+
+      <!-- Quiz screen -->
+      <section class="card" id="quiz-screen" aria-labelledby="question-title" hidden>
+        <div class="quiz-head">
+          <div class="progress-copy">
+            <span class="eyebrow" id="question-count">Question 1 of 15</span>
+            <span class="quiz-status">
+              <span class="timer" id="timer" role="timer" aria-live="off" aria-label="Time remaining: 40 seconds">
+                <svg class="timer-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.1" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M8 4.6V8l2.2 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span id="time-left">0:40</span>
+              </span>
+              <span class="progress-value" id="progress-value">0%</span>
+            </span>
+          </div>
+          <div class="progress" id="progress" role="progressbar" aria-labelledby="question-count" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+
+        <h2 class="question-title" id="question-title" tabindex="-1"></h2>
+
+        <div class="options" id="options" role="radiogroup" aria-labelledby="question-title"></div>
+
+        <p class="form-error" id="answer-error" role="alert" hidden>Please select an answer before continuing.</p>
+
+        <div class="quiz-actions">
+          <button class="btn btn-ghost" id="prev-btn" type="button" disabled>Previous</button>
+          <button class="btn btn-primary" id="next-btn" type="button">Next</button>
+        </div>
+      </section>
+
+      <!-- Result screen -->
+      <section class="card result-card" id="result-screen" aria-labelledby="result-title" hidden>
+        <p class="eyebrow">Quiz complete</p>
+        <h2 class="result-title" id="result-title" tabindex="-1">Great work!</h2>
+        <p class="lede result-message" id="result-message"></p>
+
+        <div class="score-wrap">
+          <div class="score-ring" id="score-ring" role="img" aria-label="Score">
+            <div class="score-ring-inner">
+              <span class="score-number" id="score-percent">0%</span>
+              <span class="score-label">Score</span>
+            </div>
+          </div>
+          <dl class="stats">
+            <div>
+              <dt>Correct</dt>
+              <dd id="stat-correct">0</dd>
+            </div>
+            <div>
+              <dt>Incorrect</dt>
+              <dd id="stat-incorrect">0</dd>
+            </div>
+            <div>
+              <dt>Total</dt>
+              <dd id="stat-total">15</dd>
+            </div>
+          </dl>
+        </div>
+
+        <section class="review-section" id="review-section" aria-labelledby="review-title">
+          <div class="review-head">
+            <h3 class="review-title" id="review-title">Review your answers</h3>
+            <span class="review-count" id="review-count">0 missed</span>
+          </div>
+          <p class="review-subtitle" id="review-subtitle">Questions you missed, with the correct answer shown for each.</p>
+          <ol class="review-list" id="review-list"></ol>
+          <div class="review-empty" id="review-empty" hidden>
+            <svg class="review-empty-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/>
+              <path d="m6.5 10.2 2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p>No missed questions — you answered every question correctly.</p>
+          </div>
+          <details class="review-correct" id="review-correct">
+            <summary>Correct answers <span class="review-correct-count" id="review-correct-count">0</span></summary>
+            <ul class="review-correct-list" id="review-correct-list"></ul>
+          </details>
+        </section>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" id="retake-btn" type="button">Retake Quiz</button>
+        </div>
+        <p class="note result-note">This is an informal knowledge check. Your results are not stored.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>MA Academy</span>
+      <span>Learning &amp; Development</span>
+    </footer>
+  </div>
+
+  <script src="js/quiz.js"></script>
+</body>
+</html>
